@@ -20,3 +20,14 @@
 
 - Tomorrow: Implement user registration using `POST /auth/register` and integrate password hashing for secure password storage.
 
+# Day 04 — 2026-12-17
+
+Done: Installed bcryptjs, implemented user registration using POST /auth/register, integrated authentication routes with Hono, tested successful registration and duplicate email handling, and verified password hashing in PostgreSQL.
+
+Stuck on: Initially sent an empty JSON request body from Bruno; resolved by configuring the request body correctly.
+
+Hours: 3
+
+Learned: Password hashing using bcrypt, duplicate email validation, HTTP status codes (201 Created and 409 Conflict), and the bcrypt cost factor (10).
+
+Tomorrow: Implement user login using POST /auth/login and verify passwords using bcrypt.
