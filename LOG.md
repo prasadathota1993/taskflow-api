@@ -2,4 +2,4 @@
 - Done: Created project folders, configured Hono app, added health route, installed postgres and dotenv, configured .gitignore
 - Stuck on: Initially tested the root URL instead of /health; resolved by using the correct endpoint
 - Hours: 3
-- Learned: app.ts builds and exports the Hono application without starting a server. index.ts starts the Node.js server separately. This separation allows app.ts to be imported independently in automated tests on Day 11 without starting a server for every test.
+-Tomorrow: Design the database schema and implement PostgreSQL migrations.
