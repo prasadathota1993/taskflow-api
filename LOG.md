@@ -28,6 +28,14 @@ Stuck on: Initially sent an empty JSON request body from Bruno; resolved by conf
 
 Hours: 3
 
-Learned: Password hashing using bcrypt, duplicate email validation, HTTP status codes (201 Created and 409 Conflict), and the bcrypt cost factor (10).
-
 Tomorrow: Implement user login using POST /auth/login and verify passwords using bcrypt.
+
+# Day 05 — 2026-12-18
+
+Done: Configured JWT_SECRET in .env, implemented user login using POST /auth/login, verified passwords using bcrypt.compare(), generated JWT tokens using Hono JWT, created JWT authentication middleware, implemented protected GET /me endpoint, integrated routes with Hono, and successfully tested login and authenticated user details using Bruno.
+
+Stuck on: Initially received 401 Unauthorized while accessing GET /me; resolved the Bearer Token configuration in Bruno and successfully accessed the protected endpoint.
+
+Hours: 4
+
+Tomorrow: Continue with the next assigned Taskflow API development task.
