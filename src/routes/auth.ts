@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import bcrypt from 'bcryptjs'
 import sql from '../db'
+import { sign } from 'hono/jwt'
 
 const auth = new Hono()
 
@@ -17,6 +18,31 @@ auth.post('/register', async (c) => {
     RETURNING id, name, email, created_at
   `
   return c.json(user, 201)
+})
+
+auth.post('/login', async (c) => {
+  const { email, password } = await c.req.json()
+
+  const [user] = await sql`
+    SELECT * FROM users WHERE email = ${email}
+  `
+
+  const ok = user && (await bcrypt.compare(password, user.password_hash))
+
+  if (!ok) {
+    return c.json({ error: 'Invalid email or password' }, 401)
+  }
+
+  const token = await sign(
+    {
+      sub: String(user.id),
+      exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24,
+    },
+    process.env.JWT_SECRET as string,
+    'HS256'
+  )
+
+  return c.json({ token })
 })
 
 export default auth
