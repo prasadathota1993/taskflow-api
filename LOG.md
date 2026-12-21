@@ -39,3 +39,13 @@ Stuck on: Initially received 401 Unauthorized while accessing GET /me; resolved 
 Hours: 4
 
 Tomorrow: Continue with the next assigned Taskflow API development task.
+
+# Day 07 — 2026-12-21
+
+Done: Project CRUD APIs, JWT authentication, user ownership validation
+
+Stuck on: Registration error due to missing name field, fixed by adding the name field
+
+Hours: 3
+
+Tomorrow: Tasks CRUD + SQL JOINs (/projects/:id/tasks routes)
