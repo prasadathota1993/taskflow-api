@@ -49,3 +49,13 @@ Stuck on: Registration error due to missing name field, fixed by adding the name
 Hours: 3
 
 Tomorrow: Tasks CRUD + SQL JOINs (/projects/:id/tasks routes)
+
+# Day 08 — 2026-12-23
+
+Done: Tasks CRUD APIs (GET, POST, PUT, DELETE), project ownership validation, GET /tasks/mine using SQL JOINs to retrieve tasks with project names
+
+Stuck on: Connection refused error while testing API, fixed by using 127.0.0.1 instead of localhost
+
+Hours: 3
+
+Tomorrow: Tasks CRUD + JOINs.
