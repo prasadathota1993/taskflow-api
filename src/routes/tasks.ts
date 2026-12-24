@@ -22,14 +22,34 @@ tasks.get('/projects/:projectId/tasks', async (c) => {
     return c.json({ error: 'Project not found' }, 404)
   }
 
+  const status = c.req.query('status')
+
+  const allowedSorts = ['created_at', 'due_date', 'title']
+  const requestedSort = c.req.query('sort')
+
+
+  const sort = allowedSorts.includes(requestedSort ?? '')
+    ? requestedSort!
+    : 'created_at'
+
+  const page = Math.max(1, Number(c.req.query('page') ?? 1))
+  const limit = Math.min(100, Math.max(1, Number(c.req.query('limit') ?? 10)))
+
+  const offset = (page - 1) * limit
+
   const projectTasks = await sql`
     SELECT * FROM tasks
     WHERE project_id = ${projectId}
-    ORDER BY id
+      AND (${status ?? null}::text IS NULL OR status = ${status ?? null})
+    ORDER BY ${sql(sort)}
+    LIMIT ${limit}
+    OFFSET ${offset}
   `
 
   return c.json(projectTasks)
 })
+
+
 
 tasks.post('/projects/:projectId/tasks', async (c) => {
   const userId = c.get('jwtPayload').sub
