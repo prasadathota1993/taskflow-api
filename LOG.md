@@ -58,4 +58,15 @@ Stuck on: Connection refused error while testing API, fixed by using 127.0.0.1 i
 
 Hours: 3
 
-Tomorrow: Tasks CRUD + JOINs.
+Tomorrow: Filters, sorting, pagination, indexes.
+
+
+# Day 09 — 2026-12-24
+
+Done: Implemented task filtering by status, sorting by title, pagination using page and limit parameters, and database indexes. Successfully tested individual filters and combined filters, sorting and pagination using Bruno.
+
+Stuck on: None.
+
+Hours: 4
+
+Tomorrow: Validation + error format + logging.
