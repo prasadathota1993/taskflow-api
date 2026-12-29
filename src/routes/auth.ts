@@ -2,14 +2,38 @@ import { Hono } from 'hono'
 import bcrypt from 'bcryptjs'
 import sql from '../db'
 import { sign } from 'hono/jwt'
+import { z } from 'zod'
+import { validate } from '../validate'
 
 const auth = new Hono()
 
-auth.post('/register', async (c) => {
-  const { name, email, password } = await c.req.json()
+const registerSchema = z.object({
+  name: z.string().min(1),
+  email: z.string().email(),
+  password: z.string().min(1)
+})
+
+const loginSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(1)
+})
+
+auth.post('/register', validate('json', registerSchema), async (c) => {
+  const { name, email, password } = c.req.valid('json')
 
   const [existing] = await sql`SELECT id FROM users WHERE email = ${email}`
-  if (existing) return c.json({ error: 'Email already registered' }, 409)
+  if (existing) {
+    return c.json(
+      {
+        error: {
+          code: 'CONFLICT',
+          message: 'Email already registered',
+          details: []
+        }
+      },
+      409
+    )
+  }
 
   const passwordHash = await bcrypt.hash(password, 10)
   const [user] = await sql`
@@ -20,8 +44,8 @@ auth.post('/register', async (c) => {
   return c.json(user, 201)
 })
 
-auth.post('/login', async (c) => {
-  const { email, password } = await c.req.json()
+auth.post('/login', validate('json', loginSchema), async (c) => {
+  const { email, password } = c.req.valid('json')
 
   const [user] = await sql`
     SELECT * FROM users WHERE email = ${email}
@@ -30,7 +54,16 @@ auth.post('/login', async (c) => {
   const ok = user && (await bcrypt.compare(password, user.password_hash))
 
   if (!ok) {
-    return c.json({ error: 'Invalid email or password' }, 401)
+    return c.json(
+      {
+        error: {
+          code: 'UNAUTHORIZED',
+          message: 'Invalid email or password',
+          details: []
+        }
+      },
+      401
+    )
   }
 
   const token = await sign(
