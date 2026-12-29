@@ -15,7 +15,16 @@ me.get('/', requireAuth, async (c) => {
   `
 
   if (!user) {
-    return c.json({ error: 'User not found' }, 404)
+    return c.json(
+      {
+        error: {
+          code: 'NOT_FOUND',
+          message: 'User not found',
+          details: []
+        }
+      },
+      404
+    )
   }
 
   return c.json(user)

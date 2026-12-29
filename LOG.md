@@ -70,3 +70,13 @@ Stuck on: None.
 Hours: 4
 
 Tomorrow: Validation + error format + logging.
+
+# Day 10 — 2026-12-25
+
+Done: Implemented request validation using Zod for request bodies, route parameters, and query parameters. Created a reusable validation helper, standardized API error responses, and added global error handling and error logging. Successfully tested valid requests, invalid inputs, authentication errors, conflicts, and not-found responses using Bruno.
+
+Stuck on: None.
+
+Hours: 6
+
+Tomorrow: Automated tests (Vitest).
